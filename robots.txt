@@ -6,3 +6,4 @@ Disallow: /montage/
 Disallow: /real2sem2real/
 Disallow: /wedding/
 Disallow: /guests/
+Disallow: /admin/
