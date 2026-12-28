@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where to fill up</title>
+<meta name="description" content="The best gas station near you right now, counting the price and the drive.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9d0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a33" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../gas/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../gas/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../gas/signs.js?v=1">
+<link rel="stylesheet" href="../gas/style.css?v=2">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top wrap">
+  <h1>Where to fill up</h1>
+  <form class="search" role="search">
+    <label class="hidden" for="q">City or ZIP code</label>
+    <input id="q" type="search" placeholder="City or ZIP code"
+           autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options">
+    <button class="near" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3 10.6l7.4 3 3 7.4z"/></svg>
+      Near me
+    </button>
+    <ul id="options" role="listbox" aria-label="Matches" hidden></ul>
+  </form>
+  <div class="choices">
+    <fieldset class="grades">
+      <legend class="hidden">Fuel</legend>
+      <label><input type="radio" name="grade" value="regular" checked><span>Regular</span></label>
+      <label><input type="radio" name="grade" value="midgrade"><span>Mid</span></label>
+      <label><input type="radio" name="grade" value="premium"><span>Premium</span></label>
+      <label><input type="radio" name="grade" value="diesel"><span>Diesel</span></label>
+    </fieldset>
+    <label class="member"><input type="checkbox" id="member" checked> Costco or Sam’s member</label>
+  </div>
+  <p class="notice" role="status" hidden></p>
+</header>
+
+<main class="roadside">
+  <svg class="horizon" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="hill far" d="M0 190C180 120 330 110 520 158S900 210 1080 140s360-60 520 10v150H0z"/>
+    <path class="hill mid" d="M0 236c220-54 420-40 640-8s420 24 610-14 270-26 350-8v94H0z"/>
+    <path class="ground" d="M0 276h1600v24H0z"/>
+  </svg>
+
+  <div class="signs wrap">
+    <section class="totem" aria-live="polite" aria-labelledby="store">
+      <div class="panel">
+        <p class="verdict" hidden></p>
+        <h2 id="store">&nbsp;</h2>
+        <p class="where">&nbsp;</p>
+      </div>
+      <div class="board"><dl></dl></div>
+      <div class="panel details"></div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title" hidden>
+      <div class="face">
+        <h2 id="guide-title"></h2>
+        <ol class="list"></ol>
+        <button class="more" type="button" hidden></button>
+        <p class="unpriced" hidden></p>
+        <p class="source"><span translate="no">Google Maps</span></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="road">
+  <div class="wrap">
+    <p>Station prices and drive times come from Google Maps, and Costco prices from costco.com. The pump may show something different.</p>
+    <p>Your location is sent to Google to find stations and is not saved by this page. By using it you agree to Google’s
+      <a href="https://maps.google.com/help/terms_maps/">terms</a> and
+      <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

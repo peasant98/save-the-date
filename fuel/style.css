@@ -1,0 +1,38 @@
+/* Only what /fuel/ adds to ../gas/style.css. */
+
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 16px; }
+
+.grades { display: flex; border: 0; padding: 4px; border-radius: 12px; background: var(--panel); color: var(--panel-ink); }
+.grades input { position: absolute; opacity: 0; pointer-events: none; }
+.grades span { display: block; padding: 10px 15px 6px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+.grades :checked + span { background: var(--panel-ink); color: #fff; }
+.grades :focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.member { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 3px; font-weight: 600; cursor: pointer; }
+.member input { width: 22px; height: 22px; margin-top: -4px; accent-color: var(--sign); }
+
+.verdict { margin-bottom: 4px; font-weight: 700; color: var(--sign); }
+.totem .details p + p { margin-top: 6px; }
+.totem .go { display: block; width: 100%; padding: 16px 18px 12px; background: var(--sign); font-size: 1.1875rem; text-align: center; }
+.totem .go:hover { background: #00563d; }
+.soft { color: var(--panel-soft); }
+
+/* Each row: station and street, drive time, price. */
+.list button { padding-block: 9px 6px; line-height: 1.25; }
+.list .street { flex-basis: 100%; font-size: 1rem; font-weight: 500; opacity: .88; }
+.list .off { opacity: .72; }
+
+.more { margin: 8px 12px 0; padding: 10px 16px 7px; border: 2px solid #fff; border-radius: 9px; background: none; font-weight: 700; }
+.more:hover { background: rgb(255 255 255 / .14); }
+.unpriced { margin: 12px 12px 0; font-size: 1rem; }
+.source { margin: 12px 12px 6px; font: 400 .9375rem Roboto, Arial, sans-serif; }
+
+.road p + p { margin-top: 8px; }
+
+@media (max-width: 480px) {
+  .choices { gap: 6px 22px; }
+  .grades { width: 100%; }
+  .grades label { flex: 1; }
+  .grades span { padding-inline: 4px; text-align: center; }
+  .more, .unpriced, .source { margin-inline: 10px; }
+}

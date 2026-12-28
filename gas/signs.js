@@ -134,7 +134,8 @@ const LED_SVG = '<svg viewBox="-2 0 262 100" aria-hidden="true">' +
 
 /**
  * Fills a <dl> with one LED row per grade and returns a function that lights
- * them: light({regular: '4.559'}, 'gallon'). Rows without a price are hidden.
+ * them: light({regular: '4.559'}, 'gallon'). Rows without a price are hidden,
+ * and a price of null shows dark digits.
  */
 export function buildBoard(list, grades) {
   const rows = Object.entries(grades).map(([grade, label]) => {
@@ -145,16 +146,17 @@ export function buildBoard(list, grades) {
   });
   return (prices, unit = 'gallon') => {
     for (const [grade, row] of rows) {
-      row.hidden = !prices[grade];
-      if (row.hidden) continue;
-      const text = Number(prices[grade]).toFixed(3);
-      row.querySelector('.hidden').textContent = `$${text} per ${unit}`;
-      row.querySelector('circle').classList.add('on');
+      const price = prices[grade];
+      row.hidden = price === undefined;
+      const text = price ? Number(price).toFixed(3) : '';
+      row.querySelector('.hidden').textContent =
+          text && `$${text} per ${unit}`;
+      row.querySelector('circle').classList.toggle('on', Boolean(text));
       const digits = text.replace('.', '');
       row.querySelectorAll('.digit').forEach((node, i) => {
         for (const segment of node.children) {
           segment.classList.toggle(
-              'on', LIT[digits[i]].includes(segment.dataset.s));
+              'on', Boolean(LIT[digits[i]]?.includes(segment.dataset.s)));
         }
       });
     }
