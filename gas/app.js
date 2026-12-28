@@ -268,9 +268,9 @@
     const low = Math.min(...costs);
     const varies = Math.max(...costs) > low;
     $('.list').replaceChildren(...entries.map(({store, distance}, i) => {
-      const name = el('span', {textContent: store.name});
+      const name = el('span', {className: 'name', textContent: store.name});
       if (store.state !== home && !store.name.endsWith(` ${store.state}`)) {
-        name.append(' ', el('small', {textContent: store.state}));
+        name.append(el('small', {textContent: store.state}));
       }
       if (home && varies && costs[i] === low) {
         name.append(el('span', {className: 'low', textContent: 'Lowest'}));

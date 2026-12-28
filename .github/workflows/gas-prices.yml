@@ -7,7 +7,7 @@ on:
     - cron: '23 */3 * * *'
   workflow_dispatch:
   push:
-    branches: [main, gas-page]
+    branches: [main]
     paths: ['tools/gas/update_prices.py', '.github/workflows/gas-prices.yml']
 
 permissions:
