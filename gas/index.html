@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Costco gas prices</title>
+<meta name="description" content="Search any U.S. Costco and see its gas prices and gas station hours.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfdcec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a33" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/peasant98/save-the-date/gas-data/prices.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top wrap">
+  <h1><a href="#us">Costco gas prices</a></h1>
+  <form class="search" role="search">
+    <label class="hidden" for="q">Store, city or ZIP code</label>
+    <input id="q" type="search" placeholder="Store, city or ZIP code"
+           autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options">
+    <button class="near" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3 10.6l7.4 3 3 7.4z"/></svg>
+      Near me
+    </button>
+    <ul id="options" role="listbox" aria-label="Matches" hidden></ul>
+  </form>
+  <p class="notice" role="status" hidden></p>
+</header>
+
+<main class="roadside">
+  <svg class="horizon" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="hill far" d="M0 190C180 120 330 110 520 158S900 210 1080 140s360-60 520 10v150H0z"/>
+    <path class="hill mid" d="M0 236c220-54 420-40 640-8s420 24 610-14 270-26 350-8v94H0z"/>
+    <path class="ground" d="M0 276h1600v24H0z"/>
+  </svg>
+
+  <div class="signs wrap">
+    <section class="totem" aria-live="polite" aria-labelledby="store">
+      <div class="panel">
+        <h2 id="store">U.S. average</h2>
+        <p class="where">&nbsp;</p>
+      </div>
+      <div class="board"><dl></dl><p class="empty" hidden></p></div>
+      <div class="panel details"></div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="face">
+        <h2 id="guide-title">Lowest regular</h2>
+        <ol class="list"></ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="road">
+  <div class="wrap">
+    <p class="checked">&nbsp;</p>
+    <p>Prices and hours come from costco.com and can change before you get there. This page is not run by Costco.</p>
+  </div>
+</footer>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

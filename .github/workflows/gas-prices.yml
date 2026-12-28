@@ -1,0 +1,41 @@
+# Refreshes the prices behind anishamatt.com/gas every three hours.
+# The result is one file on the gas-data branch, replaced each time.
+name: Gas prices
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, gas-page]
+    paths: ['tools/gas/update_prices.py', '.github/workflows/gas-prices.yml']
+
+permissions:
+  contents: write
+
+concurrency: gas-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/gas
+            gas/geo
+      - name: Collect prices
+        run: python3 tools/gas/update_prices.py "$RUNNER_TEMP/prices.json"
+      - name: Publish to the gas-data branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/data" && cd "$RUNNER_TEMP/data"
+          mv ../prices.json .
+          git init -q -b gas-data
+          git add prices.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -qm 'Costco gas prices'
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gas-data
